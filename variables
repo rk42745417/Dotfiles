@@ -4,4 +4,4 @@ NEWSBOAT_FILES=""
 
 CONFIG_FILES="nvim ranger"
 
-DIRECTORIES="nvim ranger"
+DIRECTORIES="nvim ranger ssh"

@@ -1,0 +1,24 @@
+Host ntucpc-*
+    ProxyJump jikuai@jump
+    ForwardAgent yes
+Host ntucpc-oj
+    Hostname 172.16.59.20
+    User ntucpc-admin
+Host ntucpc-worker
+    Hostname 172.16.59.3
+    User ntucpc-admin
+Host ntucpc-devoj
+    Hostname 172.16.59.30
+    User ntucpc-admin
+Host ntucpc-web
+    Hostname 172.16.59.21
+    User ntucpc-admin
+Host ioic-web
+    ProxyJump jikuai@jump
+    ForwardAgent yes
+    Hostname 172.16.59.22
+    User ntucpc-admin
+Host ioic
+    HostName 172.104.77.188
+    User ioic
+    ForwardAgent yes

@@ -1,0 +1,9 @@
+Host jump
+    Hostname jump.csie.ntu.edu.tw
+    User jikuai
+Host jump2
+    Hostname jump2.csie.ntu.edu.tw
+    User jikuai
+Host *.sa
+    ProxyJump jump
+    User jikuai

@@ -1,0 +1,19 @@
+Host csie
+    HostName ws3.csie.ntu.edu.tw
+    User b11902110
+    ForwardAgent yes
+Host ws*.csie.ntu.edu.tw
+    User b11902110
+    ForwardAgent yes
+Host meow*.csie.ntu.edu.tw
+    User b11902110
+    ForwardAgent yes
+Host ws?
+    Hostname %h.csie.ntu.edu.tw
+    User jikuai
+Host ws??
+    Hostname %h.csie.ntu.edu.tw
+    User jikuai
+Host meow?
+    Hostname %h.csie.ntu.edu.tw
+    User jikuai

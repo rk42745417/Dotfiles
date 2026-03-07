@@ -1,0 +1,6 @@
+Include config.d/main
+Include config.d/csie_workstation
+Include config.d/csie
+Include config.d/ntucpc
+Include config.d/lab
+Include config.d/misc
