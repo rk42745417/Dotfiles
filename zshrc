@@ -37,12 +37,15 @@ export PYTHONPYCACHEPREFIX="$HOME/.cache/__pycache__"
 eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 
+eval "$(codex completion zsh)"
+
 alias tmux="TERM=xterm-256color tmux"
 export PATH="$HOME/Packages/image/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 # source ~/Util/adjust_time.sh
 
 # Personal settings
+alias cdw='cd ~/Workspace'
 alias ls='colorls'
 alias lc='colorls -lA --sd'
 alias diff='diff --color=auto'
@@ -92,6 +95,7 @@ zplug "jedahan/geometry-hydrate"
 zplug "MichaelAquilina/zsh-you-should-use"
 
 # colorls
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 export GEM_HOME="$(ruby -e 'puts Gem.user_dir')"
 export PATH="$PATH:$GEM_HOME/bin"
 # source $(dirname $(gem which colorls))/tab_complete.sh
@@ -118,8 +122,23 @@ if [ -d "$FNM_PATH" ]; then
 fi
 # fnm completion
 eval "$(fnm env --version-file-strategy=recursive --use-on-cd --shell zsh)" > /dev/null
+eval "$(uv generate-shell-completion zsh)"
 
 # ****************************************************************************************************
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/JiKuai/Workspace/Projects/Sophion/linebot/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/JiKuai/Workspace/Projects/Sophion/linebot/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/JiKuai/Workspace/Projects/Sophion/linebot/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/JiKuai/Workspace/Projects/Sophion/linebot/google-cloud-sdk/completion.zsh.inc'; fi
+
+# pnpm
+export PNPM_HOME="/Users/JiKuai/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end

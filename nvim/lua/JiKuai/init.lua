@@ -2,7 +2,7 @@ require("JiKuai.remap")
 require("JiKuai.packer")
 require("JiKuai.set")
 
-local DefaultCodePath = "~/Programming/template/default.cpp"
+local DefaultCodePath = "~/Workspace/Programming/template/default.cpp"
 local LineNumber = 79
 vim.api.nvim_create_autocmd('FileType', {
     pattern = 'cpp',

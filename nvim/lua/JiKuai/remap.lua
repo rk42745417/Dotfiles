@@ -24,10 +24,17 @@ vim.api.nvim_create_autocmd("Filetype", {
 	pattern = 'cpp',
 	command = 'nnoremap <F8> :w <bar> !g++ -std=gnu++23 % -o %:r -O2<CR>'
 })
-vim.api.nvim_create_autocmd("Filetype", {
-	pattern = 'cpp',
-	command = 'nnoremap <F9> :w <bar> !g++ -std=gnu++23 % -o %:r -Wall -Wextra -Wconversion -Wshadow -Wfatal-errors -fsanitize=undefined -fsanitize=address -g -DEMT<CR>'
-})
+if  vim.loop.os_uname().sysname == "Darwin" then
+    vim.api.nvim_create_autocmd("Filetype", {
+        pattern = 'cpp',
+        command = 'nnoremap <F9> :w <bar> !g++ -std=gnu++23 % -o %:r -Wall -Wextra -Wconversion -Wshadow -Wfatal-errors -pedantic-errors -g -DEMT<CR>'
+    })
+else
+    vim.api.nvim_create_autocmd("Filetype", {
+        pattern = 'cpp',
+        command = 'nnoremap <F9> :w <bar> !g++ -std=gnu++23 % -o %:r -Wall -Wextra -Wconversion -Wshadow -Wfatal-errors -fsanitize=undefined -fsanitize=address -g -DEMT<CR>'
+    })
+end
 vim.api.nvim_create_autocmd("Filetype", {
 	pattern = 'cpp',
 	command = 'nnoremap <F10> :term ./%:r<CR>'

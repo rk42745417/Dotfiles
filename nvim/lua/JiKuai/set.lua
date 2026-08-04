@@ -25,6 +25,21 @@ vim.api.nvim_create_autocmd('Filetype', {
 	command = 'set tabstop=2 | set softtabstop=2 | set shiftwidth=2'
 })
 
+-- <space>q closes buffer instead of just window like :q
+vim.keymap.set('n', '<leader>q', function()
+  local buf = vim.api.nvim_get_current_buf()
+
+  if vim.bo[buf].buftype ~= '' then
+    vim.cmd('close')
+    return
+  end
+
+  vim.cmd('BufferClose')
+end, {
+  silent = true,
+  desc = 'Close current buffer tab',
+})
+
 -- Set true color
 vim.opt.termguicolors = true
 
