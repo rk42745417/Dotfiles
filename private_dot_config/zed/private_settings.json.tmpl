@@ -1,0 +1,115 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "languages": {
+    "LaTeX": {
+      "show_edit_predictions": false,
+      "formatter": "language_server"
+    }
+  },
+  "cli_default_open_behavior": "new_window",
+  "inlay_hints": {
+    "enabled": true
+  },
+  "code_lens": "menu",
+  "format_on_save": "modifications",
+  "show_edit_predictions": true,
+  "ssh_connections": {{ dig "zed" "ssh_connections" "[]" . }},
+  "context_servers": {
+    "mcp-server-context7": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "context7_api_key": "{{ dig "zed" "context7_api_key" "" . }}"
+      }
+    }
+  },
+  "diff_view_style": "split",
+  "minimap": {
+    "show": "auto",
+  },
+  "preferred_line_length": 80,
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Catppuccin Mocha",
+    "dark": "Catppuccin Mocha"
+  },
+  "colorize_brackets": true,
+  "soft_wrap": "editor_width",
+  "vim": {
+    "toggle_relative_line_numbers": true,
+  },
+  "relative_line_numbers": "disabled",
+  "project_panel": {
+    "dock": "left",
+  },
+  "edit_predictions": {
+    "provider": "copilot",
+  },
+  "git_panel": {},
+  "agent": {
+    "inline_assistant_model": {
+      "provider": "copilot_chat",
+      "model": "gemini-3.1-pro-preview",
+      "enable_thinking": false,
+    },
+    "dock": "right",
+    "default_model": {
+      "provider": "copilot_chat",
+      "model": "gpt-5-mini",
+      "enable_thinking": true,
+      "effort": "high",
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": true,
+  },
+  "vim_mode": true,
+  "agent_servers": {
+    "github-copilot-cli": {
+      "type": "registry",
+    },
+    "codex-acp": {
+      "type": "registry",
+    },
+  },
+  "base_keymap": "VSCode",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Catppuccin Mocha",
+  },
+  "buffer_font_fallbacks": ["Hack Nerd Font Mono"],
+  "lsp": {
+    "texlab": {
+      "settings": {
+        "texlab": {
+          "build": {
+            // Build on save. The script keeps aux files in
+            // /tmp/latexmk-aux (cleared on reboot), so the folder only gets the PDF
+            // and rebuilds stay incremental. See ~/.config/zed/latex-build.sh.
+            "onSave": true,
+            // Never open the PDF viewer automatically after a build.
+            "forwardSearchAfter": false,
+            "executable": "sh",
+            "args": ["{{ .chezmoi.homeDir }}/.config/zed/latex-build.sh", "%f"]
+          },
+          "latexindent": {
+            "modifyLineBreaks": true,
+          }
+        }
+      }
+    }
+  },
+}
