@@ -45,4 +45,3 @@ vim.opt.termguicolors = true
 
 --encoding
 vim.opt.fileencodings = "ucs-bom,utf-8,cp932,gb18030,gbk,gb2312,cp936"
-vim.opt.encoding = "utf-8"

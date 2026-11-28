@@ -85,27 +85,6 @@ unsetopt BEEP
 
 # ****************************************************************************************************
 
-# Start using zplug
-source ~/.zplug/init.zsh
-# Prompt
-zplug "romkatv/powerlevel10k", as:theme, depth:1
-
-# Oh My Zsh utilities
-zplug "plugins/git", from:oh-my-zsh
-zplug "plugins/sudo", from:oh-my-zsh
-zplug "plugins/extract", from:oh-my-zsh
-zplug "plugins/copypath", from:oh-my-zsh
-zplug "plugins/copyfile", from:oh-my-zsh
-zplug "plugins/colored-man-pages", from:oh-my-zsh
-
-# Interactive shell
-zplug "zsh-users/zsh-autosuggestions"
-
-# MUST be near the end
-zplug "zsh-users/zsh-syntax-highlighting"
-
-# ****************************************************************************************************
-
 # be able to option-Delete a word in path
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
 
@@ -115,13 +94,37 @@ export GEM_HOME="$(ruby -e 'puts Gem.user_dir')"
 export PATH="$PATH:$GEM_HOME/bin"
 # source $(dirname $(gem which colorls))/tab_complete.sh
 
-# Install plugins if there are plugins that have not been installed
-if ! zplug check --verbose; then
-    echo "Some zplug plugins are missing. Run: zplug install"
-fi
+# ****************************************************************************************************
 
-# Then, source plugins and add commands to $PATH
-zplug load
+source /opt/homebrew/opt/zinit/zinit.zsh
+
+# Prompt
+zinit ice depth=1
+zinit light romkatv/powerlevel10k
+
+# Oh My Zsh utilities
+zinit snippet OMZL::git.zsh        # needed by the git plugin
+zinit snippet OMZL::clipboard.zsh  # needed by copypath / copyfile
+zinit snippet OMZP::git
+zinit snippet OMZP::sudo
+zinit snippet OMZP::extract
+zinit ice as"completion"
+zinit snippet OMZP::extract/_extract
+zinit snippet OMZP::copypath
+zinit snippet OMZP::copyfile
+zinit snippet OMZP::colored-man-pages
+
+# Interactive shell
+zinit light zsh-users/zsh-autosuggestions
+
+# Completion system: must run after plugins are loaded, before any compdef calls below
+compinit
+zinit cdreplay -q
+
+# MUST be near the end
+zinit light zsh-users/zsh-syntax-highlighting
+
+# ****************************************************************************************************
 
 if command -v fnm >/dev/null; then
     eval "$(fnm env --version-file-strategy=recursive --use-on-cd --shell zsh)"
