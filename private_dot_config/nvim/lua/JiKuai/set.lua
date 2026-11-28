@@ -22,7 +22,7 @@ vim.g.loaded_netrwPlugin = 1
 
 vim.api.nvim_create_autocmd('Filetype', {
 	pattern = {'javascript'},
-	command = 'set tabstop=2 | set softtabstop=2 | set shiftwidth=2'
+	command = 'setlocal tabstop=2 softtabstop=2 shiftwidth=2'
 })
 
 -- <space>q closes buffer instead of just window like :q
