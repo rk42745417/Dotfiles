@@ -1,5 +1,5 @@
 require("JiKuai.remap")
-require("JiKuai.packer")
+require("JiKuai.plugins")
 require("JiKuai.set")
 
 local DefaultCodePath = "~/Workspace/Programming/template/default.cpp"
