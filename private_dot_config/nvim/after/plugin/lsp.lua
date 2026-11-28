@@ -1,11 +1,15 @@
--- For system binaries. Mason enables automatically
+-- Enables every server installed through Mason
+require("mason-lspconfig").setup()
+
+-- System binaries, which Mason doesn't know about
 vim.lsp.enable({ 'clangd', 'ruff' })
 
--- Use custom g++
+-- Let clangd read the include paths of Homebrew g++
 vim.lsp.config('clangd', {
     cmd = { "clangd", "--query-driver=/opt/homebrew/bin/g++,/usr/bin/g++*" }
 })
 
+-- ruff covers these
 vim.lsp.config('pylsp', {
     settings = { pylsp = { plugins = {
         pyflakes = { enabled = false },
@@ -13,6 +17,8 @@ vim.lsp.config('pylsp', {
         mccabe = { enabled = false },
     } } },
 })
+
+vim.keymap.set("n", "gl", vim.diagnostic.open_float)
 
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('JiKuaiLspAttach', { clear = true }),
@@ -30,8 +36,3 @@ vim.api.nvim_create_autocmd('LspAttach', {
         end
     end,
 })
-
-
--- Show the menu even for one match, don't pre-select or insert anything,
--- and show documentation for the highlighted item in a side popup.
-vim.opt.completeopt = { 'menuone', 'noselect', 'popup' }

@@ -2,6 +2,7 @@ local ts = require('nvim-treesitter')
 
 ts.install({ 'javascript', 'typescript', 'python', 'cpp', 'c', 'lua', 'vim', 'vimdoc', 'json', 'toml' })
 
+-- vimtex highlights these
 local skip = { tex = true, bib = true }
 
 local available
@@ -12,8 +13,7 @@ local function start(buf, lang)
     end
 end
 
--- If the parser for a filetype is missing but nvim-treesitter can provide it, 
--- install it first.
+-- Install a missing parser first if nvim-treesitter can provide it
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('JiKuaiTreesitter', { clear = true }),
     callback = function(ev)

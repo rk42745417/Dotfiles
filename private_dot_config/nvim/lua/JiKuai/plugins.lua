@@ -30,7 +30,7 @@ local function gh(repo)
     return 'https://github.com/' .. repo
 end
 
-vim.pack.add({
+local plugins = {
     -- LSP, linters
     gh('mason-org/mason.nvim'),
     gh('mason-org/mason-lspconfig.nvim'),
@@ -58,12 +58,30 @@ vim.pack.add({
     gh('mbbill/undotree'),
     gh('stevearc/aerial.nvim'),
     { src = gh('kylechui/nvim-surround'), version = vim.version.range("4.x") },
-    -- gh('h-hg/fcitx.nvim'),
 
     -- Markdown, LaTeX
     gh('jghauser/follow-md-links.nvim'),
     gh('iamcco/markdown-preview.nvim'),
     gh('lervag/vimtex'),
-})
+}
 
+if vim.fn.has('linux') == 1 then
+    table.insert(plugins, gh('h-hg/fcitx.nvim'))
+end
+
+vim.pack.add(plugins)
+
+-- Other plugin configs live in after/plugin/. Mason is set up here because
+-- both lint.lua and lsp.lua depend on it.
+require('mason').setup({
+    ui = {
+        icons = {
+            package_installed = "✓",
+            package_pending = "➜",
+            package_uninstalled = "✗"
+        }
+    }
+})
 require('nvim-surround').setup({})
+require('lualine').setup()
+require('ibl').setup()
