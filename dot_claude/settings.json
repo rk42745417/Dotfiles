@@ -2,7 +2,7 @@
   "attribution": {
     "sessionUrl": false
   },
-  "model": "claude-mythos-5-2",
+  "model": "opus",
   "enabledPlugins": {
     "mattpocock-skills@claude-plugins-official": true
   },
